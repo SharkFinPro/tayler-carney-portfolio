@@ -85,7 +85,7 @@ Model names are interpolated into the mutation string, so a value is only ever w
 - `npm run test:e2e` — Playwright against the built app and a stubbed CMS. Needs `npx playwright install chromium` once. Not part of `verify` (it runs a production build); it has its own CI lane in [e2e.yml](.github/workflows/e2e.yml).
 - `npm run verify` — typecheck + lint + test-with-coverage. **This is what CI runs**, alongside the build.
 
-CI ([.github/workflows/ci.yml](.github/workflows/ci.yml)) runs all four on every PR, on Node 22 (what Vercel runs) and Node 24 (what it will run next). Every check runs even when an earlier one fails, so one push reports every problem at once. A second `determinism` job re-runs the suite in randomized order and under `TZ=Pacific/Kiritimati`, which is where order-dependence and unpinned date handling show up. Vercel's own build is a deployment, not a merge gate — it runs no lint, no tests, and arrives after the merge. Run `npm run verify` before pushing.
+CI ([.github/workflows/ci.yml](.github/workflows/ci.yml)) runs all four on every PR, on Node 26 (pinned by `engines` in package.json, which is what Vercel runs). Every check runs even when an earlier one fails, so one push reports every problem at once. A second `determinism` job re-runs the suite in randomized order and under `TZ=Pacific/Kiritimati`, which is where order-dependence and unpinned date handling show up. Vercel's own build is a deployment, not a merge gate — it runs no lint, no tests, and arrives after the merge. Run `npm run verify` before pushing.
 
 ## Environment / deployment
 

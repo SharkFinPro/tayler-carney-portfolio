@@ -26,11 +26,8 @@ jobs:
       # on both Node versions (or doesn't) is most of the diagnosis.
       fail-fast: false
       matrix:
-        # 22 is what Vercel runs, so that is the version that gates the merge.
-        # 24 is the next LTS the platform will move to; running it here means
-        # an incompatibility surfaces on a PR of ours rather than on the day
-        # Vercel changes the default underneath us.
-        node: [22, 24]
+        # Node 26 matches the `engines` pin, which is what Vercel runs.
+        node: [26]
 
     steps:
       - uses: actions/checkout@v7
@@ -71,7 +68,7 @@ jobs:
       # `npm run test:coverage` is also what `npm run verify` runs locally.
       - name: Test
         if: ${{ !cancelled() && steps.install.conclusion == 'success' }}
-        run: ${{ matrix.node == 22 && 'npm run test:coverage' || 'npm test' }}
+        run: ${{ matrix.node == 26 && 'npm run test:coverage' || 'npm test' }}
 
       # The production build needs no secrets: every CMS-backed route is
       # rendered on demand, so nothing is fetched at build time. If that ever
@@ -93,7 +90,7 @@ jobs:
       # it as an artifact means a coverage question can be answered from a
       # finished run rather than by re-running locally.
       - name: Upload coverage
-        if: ${{ !cancelled() && steps.install.conclusion == 'success' && matrix.node == 22 }}
+        if: ${{ !cancelled() && steps.install.conclusion == 'success' && matrix.node == 26 }}
         uses: actions/upload-artifact@v7
         with:
           name: coverage-lcov
@@ -116,7 +113,7 @@ jobs:
 
       - uses: actions/setup-node@v7
         with:
-          node-version: 22
+          node-version: 26
           cache: npm
 
       - name: Install dependencies
